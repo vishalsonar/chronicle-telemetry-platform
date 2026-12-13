@@ -1,0 +1,13 @@
+plugins {
+    id 'org.springframework.boot'
+}
+
+dependencies {
+    implementation project(':telemetry-common')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'ch.qos.logback:logback-classic'
+
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+    runtimeOnly 'com.h2database:h2'
+}

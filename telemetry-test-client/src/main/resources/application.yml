@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Telemetry-Test-Client
+  main:
+    web-application-type: none
+
+logging:
+  level:
+    root: INFO
+    org.springframework: WARN
+    io.github.vishalsonar: DEBUG
+  file:
+    path: ./logs
+    name: ${logging.file.path}/${spring.application.name}.log
+  pattern:
+    console: "%d{ISO8601} %-5level [%thread] %logger{36} traceId=%X{traceId:-} orderId=%X{orderId:-} - %msg%n"
+    file: "%d{ISO8601} %-5level [%thread] %logger{36} traceId=%X{traceId:-} orderId=%X{orderId:-} - %msg%n"
+  logback:
+    rollingpolicy:
+      file-name-pattern: ${logging.file.path}/${spring.application.name}.%d{yyyy-MM-dd}.%i.log.gz
+      max-file-size: 100MB
+      max-history: 14
+      total-size-cap: 2GB

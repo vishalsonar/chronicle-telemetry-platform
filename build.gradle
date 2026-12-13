@@ -1,71 +1,48 @@
 plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'org.springframework.boot' version '4.0.6'
-    id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+    id 'org.springframework.boot' version '4.0.3' apply false
+    id 'io.spring.dependency-management' version '1.1.7' apply false
 }
 
-group = 'io.github.vishalsonar'
-version = '0.0.1-SNAPSHOT'
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(26)
-    }
+ext {
+    lombokVersion = '1.18.48'
+    chronicleQueueVersion = '5.26ea8'
+    chronicleBytesVersion = '2.27ea7'
 }
 
-repositories {
-    mavenCentral()
-}
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
 
-dependencies {
-    api 'net.openhft:chronicle-queue:2026.2'
-    api 'net.openhft:chronicle-core:2026.3'
-    api 'ch.qos.logback:logback-classic'
+    group = 'io.github.telemetry'
+    version = '1.0.0'
 
-    implementation 'org.jetbrains:annotations:26.1.0'
-    implementation 'jakarta.annotation:jakarta.annotation-api:2.1.1'
-    implementation 'org.springframework.boot:spring-boot-autoconfigure'
-    implementation 'org.springframework.boot:spring-boot-starter-logging'
-    implementation 'org.projectlombok:lombok'
-
-    annotationProcessor 'org.projectlombok:lombok'
-    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
-}
-
-test {
-    jvmArgs("--add-exports=java.base/jdk.internal.ref=ALL-UNNAMED",
-            "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
-            "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-            "--add-opens=java.base/java.lang=ALL-UNNAMED",
-            "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-            "--add-opens=java.base/java.io=ALL-UNNAMED",
-            "--add-opens=java.base/java.util=ALL-UNNAMED",
-            "--enable-native-access=ALL-UNNAMED")
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-            pom {
-                name = 'Chronicle Async Logger'
-                description = 'Drop-in Spring Boot async logging via Chronicle Queue'
-                url = 'https://github.com/yourorg/chronicle-logger'
-            }
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(26)
         }
     }
+
     repositories {
-        maven {
-            name = 'localMaven'
-            url = uri("${System.getProperty('user.home')}/.m2/repository")
+        mavenCentral()
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom 'org.springframework.boot:spring-boot-dependencies:3.4.0'
         }
+    }
+
+    dependencies {
+        compileOnly "org.projectlombok:lombok:${lombokVersion}"
+        annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+        implementation "net.openhft:chronicle-queue:${chronicleQueueVersion}"
+        implementation "net.openhft:chronicle-bytes:${chronicleBytesVersion}"
+        implementation 'com.fasterxml.jackson.core:jackson-databind'
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += ['--add-exports', 'java.base/jdk.internal.ref=ALL-UNNAMED']
     }
 }
