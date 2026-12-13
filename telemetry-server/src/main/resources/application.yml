@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+chronicle:
+  base-dir: ${CHRONICLE_BASE_DIR:$(pwd)/chronicle}
+  output-log-dir: ${CHRONICLE_OUTPUT_LOG_DIR:$(pwd)/chronicle/aggregated-logs}
+  backpressure:
+    disk-usage-threshold-pct: 85.0
+    lag-bytes-threshold: 104857600 # 100 MB
+
+spring:
+  datasource:
+    url: jdbc:h2:file:${CHRONICLE_BASE_DIR:$(pwd)/chronicle}/audit-db/auditdb;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:

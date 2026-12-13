@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <property name="LOG_BASE" value="${CHRONICLE_OUTPUT_LOG_DIR:-$(pwd)/chronicle/aggregated-logs}"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{ISO8601} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="SIFT_BY_APP" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <key>appName</key>
+            <defaultValue>unknown-app</defaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE-${appName}" class="ch.qos.logback.core.rolling.RollingFileAppender">
+                <file>${LOG_BASE}/${appName}.log</file>
+                <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                    <fileNamePattern>${LOG_BASE}/archive/${appName}.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+                    <maxFileSize>50MB</maxFileSize>
+                    <maxHistory>7</maxHistory>
+                    <totalSizeCap>1GB</totalSizeCap>
+                </rollingPolicy>
+                <encoder>
+                    <pattern>%X{origTimestamp} [%X{origLevel}] [%X{instanceId}] [%X{origThread}] %X{origLogger} [traceId=%X{traceId}] - %msg%n</pattern>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <logger name="ROUTED_APP_LOG" level="TRACE" additivity="false">
+        <appender-ref ref="SIFT_BY_APP"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

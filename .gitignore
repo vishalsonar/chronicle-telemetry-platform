@@ -1,26 +1,36 @@
-.gradle
+# Gradle
+.gradle/
 **/build/
 !**/src/**/build/
-
-# Ignore Gradle GUI config
 gradle-app.setting
-
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
-
-# Avoid ignore Gradle wrappper properties
 !gradle-wrapper.properties
-
-# Cache of project
 .gradletasknamecache
 
-# Eclipse Gradle plugin generated files
-# Eclipse Core
+# Eclipse
 .project
-# JDT-specific (Eclipse Java Development Tools)
 .classpath
 
-.DS_Store
+# IntelliJ IDEA
 .idea/**
-data
-logs
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+
+# Runtime & local data directories
+/data/
+logs/
+chronicle/
+
+# Local JVM argfiles & environment overrides
+chronicle-java26.args
+*.args
+.env
+.env.*
+!.env.example
+
+# Keep Java sources tracked
+!**/src/**/data/*.java
