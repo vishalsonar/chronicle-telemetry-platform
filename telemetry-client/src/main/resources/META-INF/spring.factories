@@ -1,0 +1,2 @@
+org.springframework.context.ApplicationListener=io.github.telemetry.client.listener.TelemetryClientApplicationListener
+org.springframework.boot.env.EnvironmentPostProcessor=io.github.telemetry.client.processor.TelemetryClientEnvironmentPostProcessor
